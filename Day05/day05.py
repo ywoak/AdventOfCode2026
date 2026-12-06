@@ -34,15 +34,36 @@ def app(num, state) -> str:
 def mul(num, state) -> str:
     return str(int(num) * int(state))
 
-def part2(data: str) -> int:
+#def custom_product(list_e, repeat = 1):
+#    for i in range(repeat):
+
+def part2(commands: list) -> int:
+    commands = [['app', '9'], ['mul', '9'], ['div', '2']]
+    test = ['a', 'b', 'c']
+    #print(f'commands: {commands}\n')
+    print(f'test: {test}\n')
+
+    print('With real product:')
+    #for commands_chain in product(commands, repeat=2):
+    #    print(commands_chain)
+    for combination in product(test, repeat=2):
+        print(combination)
+
+    print('\nWith my product:')
+    #for commands_chain in custom_product(commands, repeat=2):
+    #    print(commands_chain)
+    for combination in custom_product(test, repeat=3):
+        print(combination)
     return 0
 
 def part1(commands: list) -> int:
     nums = set()
     for commands_chain in chain.from_iterable(product(commands, repeat=i) for i in range(1, 4)):
+        #print(f'{commands_chain =}')
         state: str = '0'
         for func_name, *args in commands_chain:
-            state = globals()[func_name](*args, state=state)
+            ret = globals()[func_name](*args, state=state)
+            if len(ret) < 5: state = ret
         nums.add(int(state))
     return sum(nums)
 
@@ -50,5 +71,5 @@ if __name__ == "__main__":
     with fileinput.input() as lines:
         data: str = "".join(lines)
 
-    print(f'Part1 solution is {part1(parse(data))}')
-    print(f'Part2 solution is {part2(data)}')
+    #print(f'Part1 solution is {part1(parse(data))}')
+    print(f'\nPart2 solution is {part2(parse(data))}')
